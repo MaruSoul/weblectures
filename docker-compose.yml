@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    container_name: weblectures
+    ports:
+      - "8000:8000"
+    # Live-редагування: лекції та шаблони підхоплюються без перезбірки образу.
+    # (Зміни у app/ чи routes/ потребують перезбірки: docker compose up --build)
+    volumes:
+      - ./src/content:/var/www/app/content
+      - ./src/resources/views:/var/www/app/resources/views
+    restart: unless-stopped
